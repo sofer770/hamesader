@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useStore } from '../state/store';
 import { Logo } from './ui';
 import { L } from '../lib/i18n';
+import { trackRegister } from '../lib/analytics';
 
 /** First launch: ask how to greet the person. Shown once; the name can be changed later in the profile. */
 export function Welcome() {
@@ -19,6 +20,7 @@ export function Welcome() {
 
   const done = (n: string) => {
     updateSettings({ name: n, nameAsked: true });
+    if (n) trackRegister();
     if (n) showToast({ text: L(`נעים להכיר, ${n}`, `Nice to meet you, ${n}`), emoji: '👋' });
   };
 

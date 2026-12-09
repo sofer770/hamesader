@@ -6,3 +6,4 @@ public/api/data/admin.json
 public/api/data/*.csv
 dist-app
 hamesader.apk
+public/api/data/admin-local.json

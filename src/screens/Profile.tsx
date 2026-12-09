@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Copy, Monitor, Moon, RotateCcw, Sparkles, Sun, Trash2 } from 'lucide-react';
+import { Copy, Lock, Monitor, Moon, RotateCcw, Sparkles, Sun, Trash2 } from 'lucide-react';
 import { useStore } from '../state/store';
 import { initials } from '../lib/initials';
 import { useNav } from '../state/nav';
@@ -17,6 +17,8 @@ function Card({ title, children }: { title: string; children: ReactNode }) {
     </section>
   );
 }
+
+const ADMIN_URL = `${((import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https://el-habriut.co.il/hamesader').replace(/\/$/, '')}/admin.php`;
 
 export function ProfileScreen() {
   const store = useStore();
@@ -212,6 +214,11 @@ export function ProfileScreen() {
 
         <div className="mt-2 flex items-center justify-center gap-2 text-[13px] text-faint">
           <Logo size={22} /> {L('המסדר · גרסה 0.1', 'Hamesader · version 0.1')}
+        </div>
+        <div className="mt-1 text-center">
+          <a href={ADMIN_URL} target="_blank" rel="noopener" className="pressable inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-[13px] font-semibold text-muted">
+            <Lock size={14} /> {L('כניסת מנהל', 'Admin login')}
+          </a>
         </div>
       </div>
       <Footer />
