@@ -1,5 +1,5 @@
 // המסדר - service worker: the app opens and works with no internet connection.
-const CACHE = 'hamesader-v2';
+const CACHE = 'hamesader-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
